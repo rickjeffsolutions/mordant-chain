@@ -1,0 +1,88 @@
+# mordant-chain .gitignore
+# started this at like 11pm and now its 2am and i still haven't gotten the NPDES parser to work
+# Fatima keep deleting node_modules from her machine and then asking why things break — THIS IS WHY
+
+# python garbage
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+*.pyc
+
+# these multiply faster than mordant crystals in a hot dye bath, I swear
+**/__pycache__/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# venv — whoever named theirs "env" and pushed it in march, you know who you are
+venv/
+env/
+.venv/
+ENV/
+
+# the NPDES reports — DO NOT commit these, legal freaked out last time (see JIRA-3847)
+reports/npdes/
+*.npdes.pdf
+cached_reports/
+report_cache/
+/tmp_reports/
+
+# EPA compliance cache, regenerated on every run anyway (takes like 40s but whatever)
+.compliance_cache/
+epa_cache/
+*.cache
+
+# local secrets — TODO: move to vault, blocked since April 2nd
+.env
+.env.local
+.env.production
+*.secret
+secrets.yml
+config/local.yml
+local_config.json
+
+# node junk
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+
+# IDE stuff — ok I use both VSCode AND PyCharm don't @ me
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS files (Dmitri please stop committing .DS_Store, это третий раз уже)
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100/
+
+# test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+# dye batch simulation outputs — these are HUGE, db exports from the mordant sim
+sim_outputs/
+batch_exports/
+*.sim.json
+dye_batch_*.csv
+
+# compiled translation files (we have i18n now, sort of, don't ask)
+*.mo
+locale/*/LC_MESSAGES/*.mo
+
+# 不要问 why this is here, just leave it
+scratch/
+wip/
+logan_test/
